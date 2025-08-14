@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Event Registration</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        header {
+            text-align: center;
+            padding: 3rem 1rem 1rem;
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            z-index: 2;
+        }
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+        header p {
+            font-size: 1.25rem;
+            margin-top: 0;
+            text-shadow: 1px 1px 6px rgba(0,0,0,0.3);
+        }
+        .hero-image {
+            width: 100%;
+            max-width: 900px;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            margin: 2rem 0;
+            position: relative;
+        }
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .banner {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            height: 200px;
+            margin: 2rem 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            background: linear-gradient(270deg, #ff6a00, #ee0979, #ff6a00);
+            background-size: 600% 600%;
+            animation: gradientShift 15s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+        .countdown {
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 1rem 0;
+            padding: 0.5rem 1rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            user-select: none;
+        }
+        .register-btn {
+            display: inline-block;
+            background-color: #ff4081;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(255, 64, 129, 0.6);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            user-select: none;
+        }
+        .register-btn:hover {
+            background-color: #e73370;
+            box-shadow: 0 8px 20px rgba(231, 51, 112, 0.8);
+        }
+        .speakers-section {
+            max-width: 900px;
+            width: 100%;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            color: #fff;
+        }
+        .speakers-section h2 {
+            text-align: center;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        .speakers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        .speaker-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            text-align: center;
+            padding: 1rem;
+        }
+        .speaker-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+        .speaker-card h3 {
+            margin: 0.5rem 0 0;
+            font-size: 1.1rem;
+        }
+        footer {
+            margin-top: auto;
+            padding: 1rem;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Annual Tech Conference 2024</h1>
+        <p>Join us for an inspiring event filled with innovation, networking, and learning.</p>
+    </header>
+    <div class="hero-image" aria-label="Tech conference hero image">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80" alt="Tech conference audience" />
+    </div>
+    <div class="banner" aria-label="Animated colorful banner"></div>
+    <div class="countdown" id="countdown" aria-live="polite" aria-atomic="true">
+        Loading countdown...
+    </div>
+    <a href="register.html" class="register-btn" role="button">Register Now</a>
+
+    <section class="speakers-section" aria-label="Featured speakers">
+        <h2>Featured Speakers</h2>
+        <div class="speakers-grid">
+            <div class="speaker-card">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80" alt="Speaker 1" />
+                <h3>Jane Smith</h3>
+            </div>
+            <div class="speaker-card">
+                <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=300&q=80" alt="Speaker 2" />
+                <h3>John Johnson</h3>
+            </div>
+            <div class="speaker-card">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80" alt="Speaker 3" />
+                <h3>Emily Davis</h3>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Set the date we're counting down to
+        const eventDate = new Date("December 31, 2024 23:59:59").getTime();
+
+        // Update the countdown every 1 second
+        const countdownElement = document.getElementById("countdown");
+        const timer = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                countdownElement.textContent = "The event has started!";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownElement.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s remaining`;
+        }, 1000);
+    </script>
+</body>
+</html>

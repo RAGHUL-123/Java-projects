@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Event Registration</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+        form {
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #fff;
+            width: 100%;
+        }
+        label {
+            display: block;
+            margin-top: 1rem;
+            font-weight: 600;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 0.6rem;
+            margin-top: 0.25rem;
+            border: none;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            outline: none;
+            transition: box-shadow 0.3s ease;
+        }
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        select:focus {
+            box-shadow: 0 0 8px 2px #ff4081;
+        }
+        .error {
+            border: 2px solid #ff6b6b;
+        }
+        .error-message {
+            color: #ff6b6b;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            text-shadow: none;
+        }
+        .checkbox-group {
+            margin-top: 0.5rem;
+        }
+        .checkbox-group label {
+            font-weight: normal;
+            display: block;
+            margin-top: 0.25rem;
+            cursor: pointer;
+        }
+        button {
+            margin-top: 1.5rem;
+            padding: 0.75rem 1.5rem;
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-shadow: 0 6px 15px rgba(255, 64, 129, 0.6);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #e73370;
+            box-shadow: 0 8px 20px rgba(231, 51, 112, 0.8);
+        }
+        button:disabled {
+            background-color: #aaa;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <h1>Event Registration</h1>
+    <form id="registrationForm" novalidate>
+        <label for="name">Name *</label>
+        <input type="text" id="name" name="name" required />
+        <div class="error-message" id="nameError"></div>
+
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required />
+        <div class="error-message" id="emailError"></div>
+
+        <label for="phone">Phone *</label>
+        <input type="tel" id="phone" name="phone" pattern="\\d{10}" required placeholder="10 digit number" />
+        <div class="error-message" id="phoneError"></div>
+
+        <label for="college">College/Company Name</label>
+        <input type="text" id="college" name="college" />
+
+        <label for="department">Department/Role</label>
+        <input type="text" id="department" name="department" />
+
+        <label>Event Sessions *</label>
+        <div class="checkbox-group" id="sessionsGroup">
+            <label><input type="checkbox" name="sessions" value="Session 1" /> Session 1</label>
+            <label><input type="checkbox" name="sessions" value="Session 2" /> Session 2</label>
+            <label><input type="checkbox" name="sessions" value="Session 3" /> Session 3</label>
+        </div>
+        <div class="error-message" id="sessionsError"></div>
+
+        <button type="submit" id="submitBtn">Register</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const sessionsGroup = document.getElementById('sessionsGroup');
+
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const phoneError = document.getElementById('phoneError');
+        const sessionsError = document.getElementById('sessionsError');
+
+        function validateName() {
+            if (nameInput.value.trim() === '') {
+                nameError.textContent = 'Name is required.';
+                nameInput.classList.add('error');
+                return false;
+            } else {
+                nameError.textContent = '';
+                nameInput.classList.remove('error');
+                return true;
+            }
+        }
+
+        function validateEmail() {
+            const email = emailInput.value.trim();
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email === '') {
+                emailError.textContent = 'Email is required.';
+                emailInput.classList.add('error');
+                return false;
+            } else if (!emailPattern.test(email)) {
+                emailError.textContent = 'Please enter a valid email address.';
+                emailInput.classList.add('error');
+                return false;
+            } else {
+                emailError.textContent = '';
+                emailInput.classList.remove('error');
+                return true;
+            }
+        }
+
+        function validatePhone() {
+            const phone = phoneInput.value.trim();
+            const phonePattern = /^\d{10}$/;
+            if (phone === '') {
+                phoneError.textContent = 'Phone number is required.';
+                phoneInput.classList.add('error');
+                return false;
+            } else if (!phonePattern.test(phone)) {
+                phoneError.textContent = 'Please enter a valid 10-digit phone number.';
+                phoneInput.classList.add('error');
+                return false;
+            } else {
+                phoneError.textContent = '';
+                phoneInput.classList.remove('error');
+                return true;
+            }
+        }
+
+        function validateSessions() {
+            const checked = form.querySelectorAll('input[name="sessions"]:checked');
+            if (checked.length === 0) {
+                sessionsError.textContent = 'Please select at least one event session.';
+                return false;
+            } else {
+                sessionsError.textContent = '';
+                return true;
+            }
+        }
+
+        nameInput.addEventListener('input', validateName);
+        emailInput.addEventListener('input', validateEmail);
+        phoneInput.addEventListener('input', validatePhone);
+        sessionsGroup.addEventListener('change', validateSessions);
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const isNameValid = validateName();
+            const isEmailValid = validateEmail();
+            const isPhoneValid = validatePhone();
+            const isSessionsValid = validateSessions();
+
+            if (isNameValid && isEmailValid && isPhoneValid && isSessionsValid) {
+                // Redirect to success page instead of alert
+                window.location.href = 'success.html';
+            }
+        });
+    </script>
+</body>
+</html>
